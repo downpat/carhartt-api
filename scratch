@@ -1,0 +1,19 @@
+plan for 2025-10-2 sesssion
+  build Django API dockerfile
+  design Django docker command
+  iterate on Dockerfile and starter project until API is running
+  design postgres Dockerfile
+  connect Django container to postgres container
+  design models
+  create and apply migrations to postgres database
+  test CRUD operations on models
+
+  steps to run initial API
+    build Dockerfile with Django and proper working directory
+    run Dockerfile with /bin/sh, volume mappings to working directory
+      start project: django-admin startproject carharttapi .
+
+docker commands
+  docker run -it -v /home/pat/Development/carhartt-api/app-repo/src/api:/carhartt-api carhartt-api
+  docker run -it -v /home/pat/Development/carhartt-api/app-repo/src/api:/carhartt-api -p 80:8000 carhartt-api
+  docker run -it -v /home/pat/Development/carhartt-api/data:/var/lib/postgresql -p 5432:5432 carhartt-db

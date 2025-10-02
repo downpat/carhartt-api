@@ -1,0 +1,20 @@
+2025-10-1 @ ~7:45am
+  started new repo
+  cloned repo on local dev machine
+  started api Dockerfile
+  finished @ 8:15am
+
+2025-10-2 @ 1:33pm
+  continued on api Dockerfile
+  configured laptop for BPL wifi, using mobile hotspot
+  generated and configured project scaffolding
+  applied custom settings to project
+  ran django placeholder project on local port 80
+  designed and deployed postgres server using docker
+  connected nascient django app to local pg server
+  designed models, created migrations, tested models in Django dev console
+  finished @ 4:34pm
+
+  plan for next time:
+    fix garment choices (they were added to the wrong field)
+    create endpoints to run CRUD operations on garments

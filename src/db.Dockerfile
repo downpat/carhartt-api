@@ -1,0 +1,5 @@
+FROM postgres:18-alpine
+
+ENV POSTGRES_PASSWORD=carhartt12GROOVY
+ENV POSTGRES_USER=paddy
+ENV POSTGRES_DB=carhartt
