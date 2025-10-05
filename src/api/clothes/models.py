@@ -18,14 +18,31 @@ class AuditEntry(models.Model):
         related_name='updated_entries'
     )
 
+    def to_dict(self):
+        return {
+            'id': self.pk,
+            'createUser': str(self.create_user),
+            'createTimestamp': str(self.create_timestamp),
+            'updateUser': str(self.update_user),
+            'updateTimestamp': str(self.update_timestamp)
+        }
+
 GARMENT_PURPOSE_CHOICES = [
     ('w', 'Work'),
     ('c', 'Casual'),
     ('a', 'Active'),
 ]
 class Garment(AuditEntry):
-    material = models.CharField(choices=GARMENT_PURPOSE_CHOICES)
-    purpose = models.CharField(max_length=3)
+    material = models.CharField()
+    purpose = models.CharField(max_length=3, choices=GARMENT_PURPOSE_CHOICES)
+
+    def to_dict(self):
+        ae_dict = super().to_dict()
+
+        ae_dict['material'] = self.material
+        ae_dict['purpose'] = self.get_purpose_display()
+
+        return ae_dict
 
 class Pants(models.Model):
     waist = models.IntegerField()
@@ -68,3 +85,9 @@ class Hat(Garment):
     full_size = models.IntegerField()
     fraction_size = models.CharField(max_length=3, choices=HAT_FRACTION_CHOICES)
 
+    def to_dict(self):
+        gar_dict = super().to_dict()
+
+        gar_dict['hatSize'] = f'{self.full_size} {self.fraction_size}'
+
+        return gar_dict

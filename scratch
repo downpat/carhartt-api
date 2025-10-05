@@ -17,3 +17,13 @@ docker commands
   docker run -it -v /home/pat/Development/carhartt-api/app-repo/src/api:/carhartt-api carhartt-api
   docker run -it -v /home/pat/Development/carhartt-api/app-repo/src/api:/carhartt-api -p 80:8000 carhartt-api
   docker run -it -v /home/pat/Development/carhartt-api/data:/var/lib/postgresql -p 5432:5432 carhartt-db
+
+plan for 2025-10-5 session
+  fix garment choices
+  setup URLs to clothes app
+  setup endpoints for shirt, pants, hat models
+  work with claude to setup JWT
+  consider deployment options to open internet
+
+curl commands
+  curl -v -H "Content-Type: application/json" -X POST -d '{"fullSize": "7", "fractionSize": "3/4", "material": "silk", "purpose": "w"}' 127.0.0.1/hat/

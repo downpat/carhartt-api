@@ -18,3 +18,12 @@
   plan for next time:
     fix garment choices (they were added to the wrong field)
     create endpoints to run CRUD operations on garments
+
+2025-10-5 @ 3:06pm
+  started on API endpoints
+  updated Hat models and it's ancestor to have a to_dict method
+  added scaffolding for CRUD controllers for Hat model
+  wrote the GET controller for the Hat model
+  wrote the POST controller for the Hat model
+  did some research on adding JWT auth to an API like this
+  finished @ 4:49pm
